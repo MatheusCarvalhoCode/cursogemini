@@ -1,0 +1,182 @@
+/* Sistema de Cores e Variáveis de Design - Saúde Mental e Bem-Estar */
+:root {
+  --cor-primaria: #4c7c5d;      /* Verde-sálvia acalentador */
+  --cor-primaria-tom: #3e664c;  /* Verde um pouco mais escuro para hover */
+  --cor-primaria-suave: #f0f7f2;/* Verde muito claro para fundos e caixas */
+  --cor-secundaria: #5a8285;    /* Azul-sereno calmante */
+  --cor-fundo: #fbfaf7;         /* Creme/areia quente para reduzir cansaço visual */
+  --cor-texto-escuro: #2a382e;  /* Verde floresta profundo para textos principais */
+  --cor-texto-suave: #55665a;   /* Texto secundário */
+  --cor-texto-claro: #ffffff;
+  --cor-card: #ffffff;
+  --cor-alerta: #ce6a6a;        /* Vermelho suave para alertas ou emergência */
+  --cor-alerta-hover: #b85757;
+  --cor-borda: rgba(76, 124, 93, 0.12);
+  --sombra-suave: 0 10px 30px -10px rgba(76, 124, 93, 0.12);
+  --sombra-premium: 0 20px 40px -15px rgba(76, 124, 93, 0.18);
+  --transicao-suave: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --fonte-cabecalho: 'Outfit', sans-serif;
+  --fonte-corpo: 'Inter', sans-serif;
+}
+
+/* Reset básico e tipografia */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto-escuro);
+  line-height: 1.6;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fonte-cabecalho);
+  color: var(--cor-texto-escuro);
+  font-weight: 600;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cor-fundo);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cor-primaria-suave);
+  border-radius: 10px;
+  border: 2px solid var(--cor-fundo);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-primaria);
+}
+
+/* Animações Premium */
+@keyframes respirar-animacao {
+  0%, 100% {
+    transform: scale(0.92);
+    box-shadow: 0 0 20px rgba(76, 124, 93, 0.2);
+  }
+  40% {
+    transform: scale(1.15);
+    box-shadow: 0 0 45px rgba(76, 124, 93, 0.45);
+  }
+  60% {
+    transform: scale(1.15);
+    box-shadow: 0 0 45px rgba(76, 124, 93, 0.45);
+  }
+}
+
+@keyframes surgir-do-fundo {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flutuar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Classes utilitárias de animação */
+.animar-entrada {
+  animation: surgir-do-fundo 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animar-flutuar {
+  animation: flutuar 4s ease-in-out infinite;
+}
+
+/* Layout Geral */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 100px;
+  font-family: var(--fonte-cabecalho);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transicao-suave);
+  border: none;
+  text-decoration: none;
+}
+
+.botao-primario {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+  box-shadow: 0 4px 14px rgba(76, 124, 93, 0.25);
+}
+
+.botao-primario:hover {
+  background-color: var(--cor-primaria-tom);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 124, 93, 0.35);
+}
+
+.botao-secundario {
+  background-color: var(--cor-primaria-suave);
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-borda);
+}
+
+.botao-secundario:hover {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+  transform: translateY(-2px);
+}
+
+.botao-urgencia {
+  background-color: var(--cor-alerta);
+  color: var(--cor-texto-claro);
+  box-shadow: 0 4px 14px rgba(206, 106, 106, 0.3);
+}
+
+.botao-urgencia:hover {
+  background-color: var(--cor-alerta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(206, 106, 106, 0.45);
+}
+
+/* Cards e Seções */
+.secao {
+  padding: 80px 0;
+}
+
+.card-premium {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicao-suave);
+}
+
+.card-premium:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-premium);
+}
